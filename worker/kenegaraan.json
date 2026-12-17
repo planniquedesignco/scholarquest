@@ -1,0 +1,552 @@
+[
+  {
+    "id": "kenegaraan-1",
+    "text": "Berapakah prinsip Rukun Negara?",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "kenegaraan-2",
+    "text": "Rukun Negara diperkenalkan pada tahun?",
+    "options": [
+      "1965",
+      "1970",
+      "1975",
+      "1957"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-3",
+    "text": "Prinsip pertama Rukun Negara ialah?",
+    "options": [
+      "Kesetiaan Raja",
+      "Kepercayaan kepada Tuhan",
+      "Undang-undang",
+      "Perpaduan"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-4",
+    "text": "Tujuan Rukun Negara ialah untuk?",
+    "options": [
+      "Ekonomi",
+      "Perpaduan rakyat",
+      "Sukan",
+      "Teknologi"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-5",
+    "text": "Prinsip kedua Rukun Negara ialah?",
+    "options": [
+      "Kesopanan",
+      "Kesetiaan kepada Raja dan Negara",
+      "Pendidikan",
+      "Kesihatan"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-6",
+    "text": "Prinsip ketiga Rukun Negara ialah?",
+    "options": [
+      "Sains",
+      "Keluhuran Perlembagaan",
+      "Ekonomi",
+      "Politik"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-7",
+    "text": "Prinsip keempat Rukun Negara ialah?",
+    "options": [
+      "Perpaduan",
+      "Kedaulatan Undang-Undang",
+      "Sukan",
+      "Alam sekitar"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-8",
+    "text": "Prinsip kelima Rukun Negara ialah?",
+    "options": [
+      "Kesihatan",
+      "Kesopanan dan Kesusilaan",
+      "Teknologi",
+      "Pendidikan"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-9",
+    "text": "Rukun Negara diwujudkan selepas peristiwa?",
+    "options": [
+      "Merdeka",
+      "13 Mei 1969",
+      "Perang Dunia",
+      "Konfrontasi"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-10",
+    "text": "Rukun Negara diamalkan oleh?",
+    "options": [
+      "Pelajar sahaja",
+      "Guru sahaja",
+      "Semua rakyat Malaysia",
+      "Tentera sahaja"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "kenegaraan-11",
+    "text": "Jalur Gemilang mempunyai berapa jalur?",
+    "options": [
+      "12",
+      "14",
+      "13",
+      "10"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-12",
+    "text": "Warna merah pada bendera melambangkan?",
+    "options": [
+      "Damai",
+      "Keberanian",
+      "Laut",
+      "Hutan"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-13",
+    "text": "Warna putih melambangkan?",
+    "options": [
+      "Kekayaan",
+      "Kesucian",
+      "Api",
+      "Perang"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-14",
+    "text": "Warna biru melambangkan?",
+    "options": [
+      "Hutan",
+      "Perpaduan rakyat",
+      "Gunung",
+      "Sungai"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-15",
+    "text": "Warna kuning melambangkan?",
+    "options": [
+      "Alam",
+      "Raja-raja Melayu",
+      "Laut",
+      "Sukan"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-16",
+    "text": "Bulan sabit pada bendera melambangkan?",
+    "options": [
+      "Ekonomi",
+      "Islam agama rasmi",
+      "Pendidikan",
+      "Sains"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-17",
+    "text": "Bintang pada Jalur Gemilang mempunyai berapa bucu?",
+    "options": [
+      "12",
+      "14",
+      "10",
+      "8"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-18",
+    "text": "14 jalur pada bendera melambangkan?",
+    "options": [
+      "Negeri sahaja",
+      "13 negeri & Kerajaan Persekutuan",
+      "Sekolah",
+      "Bandar"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-19",
+    "text": "Jalur Gemilang ialah?",
+    "options": [
+      "Lagu",
+      "Bendera Malaysia",
+      "Logo",
+      "Slogan"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-20",
+    "text": "Bendera Malaysia perlu dihormati kerana ia lambang?",
+    "options": [
+      "Sukan",
+      "Kedaulatan negara",
+      "Ekonomi",
+      "Hiburan"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-21",
+    "text": "Lagu Negaraku berasal dari negeri?",
+    "options": [
+      "Johor",
+      "Perak",
+      "Kedah",
+      "Selangor"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-22",
+    "text": "Lagu Negaraku asalnya berjudul?",
+    "options": [
+      "Merdeka Raya",
+      "Terang Bulan",
+      "Putera Negara",
+      "Malaysia Indah"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-23",
+    "text": "Lagu Negaraku menjadi lagu kebangsaan pada tahun?",
+    "options": [
+      "1963",
+      "1957",
+      "1970",
+      "1980"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-24",
+    "text": "Lagu Negaraku perlu dinyanyikan dengan?",
+    "options": [
+      "Duduk",
+      "Hormat berdiri tegak",
+      "Lari",
+      "Tidur"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-25",
+    "text": "Lagu Negaraku melambangkan?",
+    "options": [
+      "Hiburan",
+      "Kebanggaan negara",
+      "Sukan",
+      "Teknologi"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-26",
+    "text": "Malaysia merdeka pada?",
+    "options": [
+      "16 Sept 1963",
+      "31 Ogos 1957",
+      "1 Jan 1957",
+      "30 Ogos 1957"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-27",
+    "text": "Bapa Kemerdekaan Malaysia ialah?",
+    "options": [
+      "Tun Razak",
+      "Tunku Abdul Rahman",
+      "Tun Mahathir",
+      "Tun Hussein"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-28",
+    "text": "Laungan “Merdeka!” dibuat sebanyak berapa kali?",
+    "options": [
+      "5",
+      "7",
+      "10",
+      "3"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-29",
+    "text": "Laungan Merdeka dibuat di?",
+    "options": [
+      "Putrajaya",
+      "Stadium Merdeka",
+      "KLCC",
+      "Johor"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-30",
+    "text": "Hari Kebangsaan disambut setiap tahun pada?",
+    "options": [
+      "1 Jan",
+      "31 Ogos",
+      "16 Sept",
+      "30 Ogos"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-31",
+    "text": "Yang di-Pertuan Agong ialah?",
+    "options": [
+      "Menteri",
+      "Ketua Negara Malaysia",
+      "Guru",
+      "Polis"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-32",
+    "text": "Agong dipilih daripada?",
+    "options": [
+      "Rakyat",
+      "Raja-raja Melayu",
+      "Tentera",
+      "Guru"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-33",
+    "text": "Tempoh jawatan Agong ialah?",
+    "options": [
+      "3 tahun",
+      "4 tahun",
+      "5 tahun",
+      "6 tahun"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "kenegaraan-34",
+    "text": "Sistem Agong di Malaysia adalah?",
+    "options": [
+      "Republik",
+      "Raja Berperlembagaan",
+      "Komunis",
+      "Sosialis"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-35",
+    "text": "Malaysia mempunyai berapa negeri?",
+    "options": [
+      "12",
+      "13",
+      "14",
+      "15"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-36",
+    "text": "Ibu negara Malaysia ialah?",
+    "options": [
+      "Shah Alam",
+      "Kuala Lumpur",
+      "Johor Bahru",
+      "Melaka"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-37",
+    "text": "Ibu negeri Selangor ialah?",
+    "options": [
+      "Klang",
+      "Shah Alam",
+      "Subang",
+      "Petaling"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-38",
+    "text": "Putrajaya ialah pusat?",
+    "options": [
+      "Sukan",
+      "Pentadbiran",
+      "Industri",
+      "Pelancongan"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-39",
+    "text": "Sabah dan Sarawak terletak di?",
+    "options": [
+      "Semenanjung",
+      "Malaysia Timur",
+      "Thailand",
+      "Indonesia"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-40",
+    "text": "Pulau terbesar di Malaysia ialah?",
+    "options": [
+      "Langkawi",
+      "Borneo (Sabah & Sarawak)",
+      "Penang",
+      "Tioman"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-41",
+    "text": "Perpaduan bermaksud?",
+    "options": [
+      "Pergaduhan",
+      "Hidup bersatu padu",
+      "Benci",
+      "Marah"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-42",
+    "text": "Kaum utama di Malaysia ialah?",
+    "options": [
+      "Melayu Cina India",
+      "Melayu, Cina, India",
+      "Arab Jepun Korea",
+      "Thai Vietnam Laos"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-43",
+    "text": "Perpaduan penting untuk?",
+    "options": [
+      "Pergaduhan",
+      "Kestabilan negara",
+      "Sukan",
+      "Hiburan"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-44",
+    "text": "Rakyat Malaysia hidup dalam masyarakat?",
+    "options": [
+      "Tunggal",
+      "Majmuk",
+      "Terasing",
+      "Sendiri"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-45",
+    "text": "MADANI bermaksud?",
+    "options": [
+      "Kacau",
+      "Masyarakat bertamadun",
+      "Perang",
+      "Lama"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-46",
+    "text": "Nilai MADANI termasuk?",
+    "options": [
+      "Benci",
+      "Hormat",
+      "Marah",
+      "Tamak"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-47",
+    "text": "Malaysia MADANI menekankan?",
+    "options": [
+      "Hiburan",
+      "Kesejahteraan rakyat",
+      "Sukan sahaja",
+      "Perang"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-48",
+    "text": "Lagu kebangsaan Malaysia ialah?",
+    "options": [
+      "Terang Bulan",
+      "Negaraku",
+      "Jalur Gemilang",
+      "Merdeka"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-49",
+    "text": "Warna Jalur Gemilang ialah merah, putih, biru dan?",
+    "options": [
+      "Hijau",
+      "Kuning",
+      "Hitam",
+      "Ungu"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "kenegaraan-50",
+    "text": "Bendera Malaysia dikenali sebagai?",
+    "options": [
+      "Jalur Cemerlang",
+      "Jalur Gemilang",
+      "Jalur Negara",
+      "Bendera Raya"
+    ],
+    "correct": 1
+  }
+]
