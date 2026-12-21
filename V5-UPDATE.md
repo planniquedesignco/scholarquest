@@ -1,5 +1,0 @@
-# ScholarQuest V5
-Apply these files over V4 plus the image preview fix. Back up D1 before deploying.
-The one-time state upgrade to version 14 archives all quizzes except the selected Kenegaraan primary and secondary records. Existing results and orders are retained. If no secondary paper exists, a separate draft with no questions is created; upload the correct secondary paper before publishing. Existing primary dates are preserved. No manual SQL migration.
-Orders & Shipping > Shipment batches: filter by date/search, select up to 100 oldest paid orders, prepare labels, print or save PDF using the browser (one recipient per page), then confirm shipped only after dispatch. Reserved orders cannot be selected again. Generic recipient labels and CSV are not official GDEX waybills. Obtain the official template and courier tracking integration before using as official labels. Delivery within 14 days is an estimate, not automatic proof of receipt.
-Build and JavaScript syntax checks passed. Browser printing, production migration, live payment and email delivery have not been tested in this turn.
