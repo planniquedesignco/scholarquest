@@ -1,5 +1,20 @@
 # ScholarQuest V10 — client presentation and separate workspaces
 
+## Resend email integration (December 2026 update)
+
+Set these Cloudflare Pages variables and redeploy:
+
+- `RESEND_API_KEY` (Secret): a Resend sending-access API key.
+- `EMAIL_FROM` (Text): e.g. `ScholarQuest <onboarding@resend.dev>` for restricted testing, then a mailbox on a verified sending domain.
+- `OWNER_EMAIL` (Text): the owner inbox; while using the test sender, use the Resend account's own email address for both owner and test student.
+
+Open Admin → Settings → Email history → Send test email. A Configured badge only means all three variables are present. Sent means Resend accepted the API request; use the Resend dashboard to confirm actual delivery. Failed rows contain a short diagnostic. Retry is available for new notification jobs within 23 hours of the initial send attempt (to remain inside Resend's 24-hour idempotency window); older preview-only records from previous builds are not automatically emailed. No automatic backlog replay or delivery webhook is enabled.
+
+New registrations (including first Google sign-in), order placement, confirmed payment (student PDF receipt and owner notification), shipped/delivered updates, confirmed unpaid cancellations and new enquiries generate notification events. No new database binding or migration is required. Only confirmed payment sends a paid receipt. Sandbox messages remain clearly labelled. Email verification and forgotten-password recovery are not implemented by this update.
+
+Local verification: `npm run build && npm run validate && node scripts/pages-smoke.mjs && node scripts/resend-smoke.mjs`. The Resend test uses mock API responses, not your API key. Before launch, verify real delivery in Cloudflare, configure a verified domain, and add registration/enquiry abuse controls and operational queue monitoring.
+
+
 ## Deploy this update over the supplied V9 repository
 
 Extract the changed-files archive into the existing GitHub repository, preserving the directory paths. Replace only the included files and commit to the same branch. Keep the existing Cloudflare Pages build settings, D1 binding, database, credentials and Billplz sandbox variables. No SQL, new secret or database reset is needed. The rebuilt `public/_worker.js` is included when the Pages build command is blank.
@@ -43,7 +58,7 @@ Open Medal orders → Manage. For pending sandbox bills, Check Billplz payment r
 ## Test the deployed return flow
 - If the earlier browser is still stuck at a Billplz return URL, refresh that same page after V9 deploys, or log in and open Medal orders. Do not pay a second time solely because the previous page was stuck.
 - Use the existing sandbox and fictional contact/delivery data. Test paid, cancelled/failed payment, returning with an expired session, retrying a pending bill and receipt availability. Test the owner shipment updates and reload as the student to verify the status.
-- No real payment is collected in sandbox. If the gateway is wholly unconfigured, the existing explicitly labelled simulation remains available; partial configuration does not silently permit simulated payment. Email delivery remains unconnected (notification records are saved to the account).
+- No real payment is collected in sandbox. If the gateway is wholly unconfigured, the existing explicitly labelled simulation remains available; partial configuration does not silently permit simulated payment. Email delivery is configured using the Resend variables above; without them notification records remain previews.
 - Local tests exercise controlled/mock Billplz responses, signed callbacks, concurrent retry, old/new return URLs, forged paid flags, ownership checks, amount verification, no duplicate receipt, confirmation startup, and the shipping record. Live sandbox credentials, browser rendering and actual email sending are not tested locally.
 
 ---
@@ -69,7 +84,7 @@ Student accounts, completed results and orders are preserved. Existing unfinishe
 - News & resources: students can read published articles from their account without signing out.
 
 ## Validation
-Run npm run build, node scripts/pages-smoke.mjs, node scripts/import-smoke.mjs and npm run validate. Automated local tests cover prior flows plus V8 options, timer, withdrawal, profiles, media publishing permissions and Word parsing. Billplz is exercised with controlled sandbox responses, not live funds. Live desktop/mobile visual verification and browser video re-encoding should be checked after deployment. Existing email and Google configuration requirements remain unchanged.
+Run npm run build, node scripts/pages-smoke.mjs, node scripts/import-smoke.mjs and npm run validate. Automated local tests cover prior flows plus V8 options, timer, withdrawal, profiles, media publishing permissions and Word parsing. Billplz is exercised with controlled sandbox responses, not live funds. Live desktop/mobile visual verification and browser video re-encoding should be checked after deployment. See the Resend setup above for email delivery; Google configuration is unchanged.
 
 ---
 
@@ -104,7 +119,7 @@ Regression tests: `npm run build`, `node scripts/pages-smoke.mjs`, `node scripts
 5. Owner can create, publish, unpublish and delete news articles; the preloaded learning/parent guides are editable. Drafts are excluded from the public API. Use Duplicate in Manage quizzes to create an unpublished copy, then review questions, pricing and schedule before publishing. The report export contains only the currently filtered results; dates are Malaysia dates and use completion date or start date for in-progress attempts.
 6. Make a fictional student account to test the flow. Browse the quiz detail page, join, answer and submit, review/download marks, and optionally order a medal with the configured Billplz sandbox. The new student dashboard shows cumulative marks, correct responses, recent results and order status.
 
-The V6 update does not change which payment environment is configured or enable live email delivery. Google Sign-In still requires OAuth settings, and email notices are previews until an email service is connected. Do not use real student information or real payment funds in the sandbox. The owner's final shipping field format can be configured in Delivery form.
+The payment environment is unchanged. Google Sign-In still requires OAuth settings; email notices send through Resend when configured. Do not use real student information or real payment funds in the sandbox. The owner's final shipping field format can be configured in Delivery form.
 
 Validation: run `npm run build`, `node scripts/pages-smoke.mjs`, `node scripts/import-smoke.mjs`, `npm run validate`. The Billplz test uses a fake sandbox response to test bill creation and signed callback handling without real credentials or funds. Browser rendering requires a separate desktop/mobile check after deployment.
 
@@ -166,7 +181,7 @@ Redeploy after changing values. Checkout creates a sandbox bill when all four ar
 
 ## Optional Google Sign-In
 
-Configure Google OAuth web application with redirect URI https://scholarquest.pages.dev/api/google/callback, then set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in Production secrets and redeploy. Google button appears only with both values. Email/password registration already works; separate email verification/password reset and live email delivery are not connected.
+Configure Google OAuth web application with redirect URI https://scholarquest.pages.dev/api/google/callback, then set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in Production secrets and redeploy. Google button appears only with both values. Email/password registration already works; separate email verification/password reset is not implemented; see Resend setup above for transactional email.
 
 ## Project files and local testing
 
@@ -186,4 +201,4 @@ Use Node 24+. `npm run dev` runs localhost-only SQLite preview with a local test
 
 The package is ready for the requested full-flow testing; it is not an assertion that the live services are configured or production-ready. Use fictional student details while testing. Existing account and order data are preserved; new databases start with zero student/order records. The quiz includes sample availability and medal/certificate pricing. The client-specific delivery form has not yet been supplied; the owner can configure its fields.
 
-The current backend stores a shared JSON state in D1 with optimistic concurrency, suitable for a controlled test. A large live student cohort requires normalized records, capacity and concurrency testing, security/abuse limits, account recovery, consent/privacy requirements, email delivery integration, and payment acceptance testing before collecting real student information or real payments. Google OAuth and actual Billplz sandbox calls require your credentials. Receipt/shipping notifications are recorded, not emailed, until an email provider is connected. Responsive CSS and frontend markup were validated, but visual browser acceptance testing still needs to be done on the deployed site.
+The current backend stores a shared JSON state in D1 with optimistic concurrency, suitable for a controlled test. A large live student cohort requires normalized records, capacity and concurrency testing, security/abuse limits, account recovery, consent/privacy requirements, email delivery integration, and payment acceptance testing before collecting real student information or real payments. Google OAuth and actual Billplz sandbox calls require your credentials. Receipt/shipping notifications are sent through Resend when configured, otherwise recorded as previews. Responsive CSS and frontend markup were validated, but visual browser acceptance testing still needs to be done on the deployed site.

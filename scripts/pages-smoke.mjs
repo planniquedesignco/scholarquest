@@ -46,7 +46,7 @@ assert.equal((await post('/api/action',{action:'simulatePayment',orderId:oid,out
 a=await action(student,{action:'simulatePayment',orderId:oid,outcome:'success'});assert.equal(a.state.orders[0].payment,'Paid');
 assert.equal((await get('/api/receipt?id='+oid,student)).status,200);assert.equal((await get('/api/receipt?id='+oid,other)).status,404);
 await action(owner,{action:'ship',orderId:oid,status:'Shipped',tracking:'TEST123'});
-own=await data(await get('/api/state?mode=student',student));assert.equal(own.orders[0].shippingStatus,'Shipped');assert.equal(own.outbox.length,2);assert(own.orders[0].address.includes('Example School'));
+own=await data(await get('/api/state?mode=student',student));assert.equal(own.orders[0].shippingStatus,'Shipped');assert.equal(own.outbox.length,4);assert(own.orders[0].address.includes('Example School'));
 await data(await post('/api/contact',{name:'Demo',email:'demo@example.test',message:'Can I join?'}));admin=await data(await get('/api/state?mode=admin',owner));assert.equal(admin.enquiries.length,1);
 assert.equal((await post('/api/action',{action:'start',quizId:'general'},student)).status,400);
 assert.equal((await req('/api/billplz/callback',{method:'POST',body:'id=xyz'})).status,503);
@@ -153,7 +153,7 @@ assert.equal(rec.score,37);assert.equal(rec.points,74);assert.equal(rec.maxPoint
 assert.equal(rec.resultMode,'summary');assert(rec.questions.every(q=>!('correct' in q)));assert(!('end' in result50.state.quizzes.find(q=>q.id===sourceQuiz.id)));
 const resultPDF=await get('/api/result?id='+fullAid,c50);assert.equal(resultPDF.status,200);
 const pdfRaw=await resultPDF.text();const pdfText=[...pdfRaw.matchAll(/<([0-9a-f]+)> Tj/gi)].map(x=>Buffer.from(x[1],'hex').toString('latin1')).join('\n');
-assert(pdfText.includes('Total marks: 74 / 100'));assert(pdfText.includes('Correct responses: 37 / 50'));assert(!pdfText.includes('Correct answer:'));
+assert(!pdfText.includes('Total marks'));assert(pdfText.includes('Correct responses'));assert(pdfText.includes('37 / 50'));assert(pdfText.includes('74%'));assert(!pdfText.includes('Correct answer:'));
 await action(owner,{action:'saveQuiz',quiz:{...configuredQuiz,allowDownload:false}});
 assert.equal((await get('/api/result?id='+fullAid,c50)).status,403);
 await action(owner,{action:'saveQuiz',quiz:{...configuredQuiz,resultMode:'full'}});
@@ -451,7 +451,7 @@ try{
  // The return can recover a paid order without waiting for the webhook.
  v9bill.paid_amount=v9bill.amount;verified=await data(await v9post({action:'verifyPayment',orderId:v9oid}));assert.equal(verified.result.payment,'Paid');
  const againVerified=await data(await v9post({action:'verifyPayment',orderId:v9oid},owner));assert.equal(againVerified.result.payment,'Paid');
- assert.equal(verified.state.outbox.filter(m=>m.orderId===v9oid).length,1);
+ assert.equal(verified.state.outbox.filter(m=>m.orderId===v9oid).length,2);
  assert.equal((await get('/api/receipt?id='+v9oid,v9student)).status,200);
  assert.equal((await get('/api/receipt?id='+v9oid,v9other)).status,404);
  assert.equal((await post('/api/action',{action:'ship',orderId:v9oid,status:'Packed',courier:'Example courier',tracking:'',trackingUrl:'javascript:alert(1)'},owner)).status,400);
