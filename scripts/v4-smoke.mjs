@@ -1,0 +1,67 @@
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import fs from 'node:fs';
+import {localDatabase} from './local-db.mjs';
+import worker from '../public/_worker.js';
+const env={DB:localDatabase(':memory:'),DEMO_ACCESS_CODE:'test-v4-owner-password'};
+const base='https://test.example';
+async function req(path,body,cookie=''){return worker.fetch(new Request(base+path,{method:body?'POST':'GET',headers:{cookie,origin:base,'content-type':'application/json'},...(body?{body:JSON.stringify(body)}:{})}),env);}
+async function auth(path,b){const r=await req(path,b);assert.equal(r.status,200);return r.headers.get('set-cookie').split(';')[0];}
+const owner=await auth('/api/auth/admin',{code:env.DEMO_ACCESS_CODE}),student=await auth('/api/auth/register',{name:'Test Learner',email:'test-v4@example.test',password:'password123'});
+const act=async(body,status=200,cookie=owner)=>{const r=await req('/api/action',body,cookie);assert.equal(r.status,status,await r.clone().text());return r.json();};
+let admin=await (await req('/api/state?mode=admin',null,owner)).json();
+const q=admin.quizzes.find(q=>q.id==='kenegaraan-primary');
+await act({action:'addQuizTitle',name:'Independent test'});
+await act({action:'addQuizTitle',name:'Unused title'});
+await act({action:'removeQuizTitle',name:'Unused title'});
+await act({action:'addSubject',name:'Test subject'});
+const today=new Date(Date.now()+8*3600000).toISOString().slice(0,10),tomorrow=new Date(Date.now()+32*3600000).toISOString().slice(0,10),yesterday=new Date(Date.now()-16*3600000).toISOString().slice(0,10);
+const common={...q,id:'new',title:'Independent test',subject:'Test subject',start:today,end:tomorrow,startTime:'23:59',endTime:'00:00',registerFrom:'2099-01-01',registerUntil:'2099-01-02',published:true,questions:[{text:'Primary',options:['A','B'],correct:0}]};
+const x=await act({action:'saveQuiz',quiz:{...common,schoolCategory:'Sekolah Rendah'}});
+const y=await act({action:'saveQuiz',quiz:{...common,schoolCategory:'Sekolah Menengah',questions:[{text:'Secondary',options:['C','D'],correct:1}]}});
+assert.notEqual(x.result.quizId,y.result.quizId);
+await act({action:'saveQuiz',quiz:{...common,schoolCategory:'Both'}},400);
+await act({action:'removeQuizTitle',name:'Independent test'},400);
+await act({action:'removeSubject',name:'Test subject'},400);
+const start=await act({action:'start',quizId:x.result.quizId},200,student);
+const second=await act({action:'start',quizId:y.result.quizId},200,student);
+assert.notEqual(start.result.attemptId,second.result.attemptId);
+assert.equal(start.state.attempts[0].schoolCategory,'Sekolah Rendah');assert.equal(start.state.enrolments.length,0);
+const sameDay=await act({action:'saveQuiz',quiz:{...common,title:'Same day',schoolCategory:'Sekolah Rendah',end:today}});
+await act({action:'start',quizId:sameDay.result.quizId},200,student);
+const future=await act({action:'saveQuiz',quiz:{...common,title:'Future',schoolCategory:'Sekolah Rendah',start:tomorrow}});
+await act({action:'start',quizId:future.result.quizId},400,student);
+const past=await act({action:'saveQuiz',quiz:{...common,title:'Past',schoolCategory:'Sekolah Rendah',start:yesterday,end:yesterday}});
+await act({action:'start',quizId:past.result.quizId},400,student);
+const incomplete=await act({action:'saveQuiz',quiz:{...common,schoolCategory:'Sekolah Rendah',published:false,questions:[]}});
+await act({action:'saveQuiz',quiz:{...common,id:incomplete.result.quizId,schoolCategory:'Sekolah Rendah',questions:[]}},400);
+admin=await (await req('/api/state?mode=admin',null,owner)).json();
+const p=admin.quizzes.find(q=>q.id===x.result.quizId),s=admin.quizzes.find(q=>q.id===y.result.quizId);
+assert.equal(p.competitionGroup,p.id);assert.equal(s.competitionGroup,s.id);assert.equal(p.startTime,'00:00');assert.equal(p.endTime,'23:59');assert.equal(p.questions[0].text,'Primary');assert.equal(s.questions[0].text,'Secondary');
+const catalog=await (await req('/api/catalog')).json();
+assert.equal(catalog.competitions.filter(q=>q.title==='Independent test').length,2);
+const node={innerHTML:''};const stub={document:{querySelector:s=>s==='#app'?node:null,addEventListener(){}},window:{addEventListener(){}},location:{hash:'#public/home',pathname:'/',search:''},URLSearchParams,Intl,Date,console,structuredClone,crypto,clearInterval(){},setInterval(){},setTimeout(){},clearTimeout(){},NodeFilter:{SHOW_TEXT:4}};
+const ctx=vm.createContext(stub);let src=fs.readFileSync('worker/app.js','utf8');src=src.slice(0,src.indexOf("window.addEventListener('hashchange'"));vm.runInContext(src,ctx);ctx.catalog=catalog;ctx.admin=admin;vm.runInContext('publicData=catalog;state=admin',ctx);
+stub.location.pathname='/admin';stub.location.hash='#admin/edit/'+p.id;vm.runInContext('render()',ctx);
+assert(node.innerHTML.includes('Edit quiz')&&node.innerHTML.includes('Primary School')&&node.innerHTML.includes('Secondary School'));assert(!node.innerHTML.includes('Registration opens')&&!node.innerHTML.includes('Start time (MYT)')&&!node.innerHTML.includes('shared schedule'));
+vm.runInContext('wizard.step=2;render()',ctx);assert(node.innerHTML.includes('Primary')&&!node.innerHTML.includes('paper-tabs'));
+vm.runInContext('wizard.step=3;render()',ctx);assert(node.innerHTML.includes('Publish quiz'));
+stub.location.hash='#admin/quizzes';vm.runInContext('render()',ctx);assert.equal((node.innerHTML.match(/<h2>Independent test<\/h2>/g)||[]).length,3); // two published and one draft
+stub.location.hash='#admin/reports';vm.runInContext('render()',ctx);assert(node.innerHTML.includes('Student registrations'));assert.equal(vm.runInContext('reportRows().length',ctx),2);
+vm.runInContext("reportType='attempts';reportCategory='Sekolah Menengah';render()",ctx);assert.equal(vm.runInContext('reportRows().length',ctx),2);
+stub.location.pathname='/';stub.location.hash='#public/quiz-detail/'+p.id;vm.runInContext('renderPublic()',ctx);assert(!node.innerHTML.includes('competition-enrol')&&!node.innerHTML.includes('<span>Registration</span>')&&node.innerHTML.includes('Primary School')&&!node.innerHTML.includes('Paper not available'));
+// Simulate a V3 persisted workspace containing a shared group and historical sign-up.
+const stored=await env.DB.prepare('SELECT state,revision FROM portal_state WHERE owner=?').bind('private-demo').first();
+const old=JSON.parse(stored.state);old.version=12;delete old.quizTitles;
+for(const id of [p.id,s.id]){const q=old.quizzes.find(x=>x.id===id);q.competitionGroup='legacy-shared-group';q.competitionEnabled=true;q.startTime='09:00';q.endTime='18:00';}
+old.enrolments.push({id:'historical',quizId:p.id,studentId:old.students[0].id,category:'Sekolah Rendah',school:'Existing School',yearForm:'5',registeredAt:new Date().toISOString()});
+await env.DB.prepare('UPDATE portal_state SET state=?,revision=revision+1,updated_at=? WHERE owner=? AND revision=?').bind(JSON.stringify(old),new Date().toISOString(),'private-demo',stored.revision).run();
+const migrated=await (await req('/api/state?mode=admin',null,owner)).json();
+assert.equal(migrated.version,13);
+assert.equal(migrated.quizzes.find(q=>q.id===p.id).competitionGroup,p.id);
+assert.equal(migrated.quizzes.find(q=>q.id===s.id).competitionGroup,s.id);
+assert.equal(migrated.quizzes.find(q=>q.id===p.id).startTime,'00:00');
+assert.equal(migrated.quizzes.find(q=>q.id===p.id).endTime,'23:59');
+assert(migrated.enrolments.some(e=>e.id==='historical'));
+assert.deepEqual(migrated.attempts.map(a=>a.id),old.attempts.map(a=>a.id));
+console.log('PASS: single-category quizzes, independent records, managed title/subject directories, inclusive MYT dates, direct entry, draft/publish validation, independent catalogue cards, filtered reports and HTML rendering.');
